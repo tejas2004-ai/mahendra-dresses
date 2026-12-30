@@ -76,7 +76,12 @@
   </div>
   <main>
     <section id="hero" aria-label="Mahendra Dresses clothing store">
-      <div id="heroFrame"><img id="heroImg" src="assets/demo/saree-silk.jpg" alt="Traditional clothing editorial photo"><div class="hero-grade"></div></div>
+      <div id="heroFrame">
+        <picture class="hero-slide is-active"><source media="(max-width: 760px)" srcset="assets/hero/heritage-mobile.jpg"><img id="heroImg" src="assets/hero/heritage.jpg" alt="Woman in a blue floral saree beside an arched doorway" fetchpriority="high"></picture>
+        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/ethnic-mobile.jpg"><img src="assets/hero/ethnic.jpg" alt="Woman in a pale green embroidered kurti" loading="lazy"></picture>
+        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/festive-mobile.jpg"><img src="assets/hero/festive.jpg" alt="Woman in a red saree" loading="lazy"></picture>
+        <div class="hero-grade"></div>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow" data-reveal data-i18n="hero.eyebrow">Mahendra Dresses</p>
         <h1 class="display" data-reveal><span class="display-word" data-i18n="hero.display">Clothing</span><svg class="swash" viewBox="0 0 560 96" fill="none"><path class="swash-line" d="M474 5C452 52 372 80 268 82 176 84 74 64 18 26" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="swash-line" d="M474 5c12 21 34 35 70 39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></h1>
@@ -87,7 +92,11 @@
         </div>
       </div>
       <aside class="hero-side" data-reveal><p>Mahendra<br>Dresses<br>Nandyal</p><span class="side-rule"></span></aside>
-      <div class="hero-script" data-reveal><p>Every<br>Style</p></div>
+      <div class="hero-feature" data-reveal>
+        <div class="hero-feature-copy"><span class="hero-feature-kicker">Featured edit</span><a id="heroFeatureLabel" href="collections.html?type=sarees">Heritage Sarees</a><span id="heroFeatureCount">01 / 03</span></div>
+        <div class="hero-feature-controls"><button id="heroPause" type="button" aria-label="Pause hero slideshow" aria-pressed="false">Ⅱ</button><button id="heroPrev" type="button" aria-label="Previous hero image">←</button><button id="heroNext" type="button" aria-label="Next hero image">→</button></div>
+        <span id="heroAnnouncement" class="visually-hidden" aria-live="polite"></span>
+      </div>
       <div class="hero-scroll" data-reveal><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="24" height="38" rx="12"/><path class="scroll-arrow" d="M13 14v10m0 0-3.6-3.6M13 24l3.6-3.6"/></svg><span data-i18n="scroll.cue">Scroll to Discover</span></div>
     </section>
     <section id="newArrivals" class="na">
@@ -127,5 +136,6 @@
   </main>
   <script src="js/vendor/gsap.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script><script src="js/vendor/lenis.min.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/hero-gallery.js"></script>
 </body>
 </html>

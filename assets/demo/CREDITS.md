@@ -3,6 +3,12 @@
 Stock photos from Pexels, used under the Pexels license.
 https://www.pexels.com/license/
 
+Hero photographs, composed into wide images for the storefront
+
+- Heritage sarees: https://www.pexels.com/photo/27139278/
+- Everyday kurtis: https://www.pexels.com/photo/28512787/
+- Festive sarees: https://www.pexels.com/photo/36951184/
+
 - boutique: https://www.pexels.com/photo/5490970/
 - saree: https://www.pexels.com/photo/31302931/
 - saree-silk: https://www.pexels.com/photo/33718198/

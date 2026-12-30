@@ -18,6 +18,8 @@ Photos are illustrative stock images from Pexels. See `assets/demo/CREDITS.md` f
 
 Homepage selections and their English and Telugu copy live in `js/editorial-data.js`. The original section styles are in `css/section2.css` through `css/section5.css`. The opening transition is in `js/intro.js` and `js/fabric.js`.
 
+The hero uses three locally hosted Pexels photo compositions with separate mobile images. The slideshow supports previous, next and pause controls and respects reduced motion. Photo credits are in `assets/demo/CREDITS.md`. `tools/prepare-hero.py` creates the compositions from the credited photos.
+
 ## Shopping features
 
 Search, category and colour filters, wishlist, bag and checkout are included. Account and order data are stored in the browser for demonstration. Checkout creates a test order and does not collect payment. A production store needs a backend, authentication and payment integration.

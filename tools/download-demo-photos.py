@@ -38,4 +38,8 @@ if __name__ == '__main__':
             print(name, flush=True)
     credits = ['# Demo photo credits', '', 'Stock photos from Pexels, used under the Pexels license.', 'https://www.pexels.com/license/', '']
     credits += [f'- {name}: https://www.pexels.com/photo/{photo_id}/' for name, photo_id in PHOTOS.items()]
+    credits += ['', 'Hero photographs, composed into wide images for the storefront', '',
+                '- Heritage sarees: https://www.pexels.com/photo/27139278/',
+                '- Everyday kurtis: https://www.pexels.com/photo/28512787/',
+                '- Festive sarees: https://www.pexels.com/photo/36951184/']
     (DEST / 'CREDITS.md').write_text('\n'.join(credits) + '\n', encoding='utf-8')

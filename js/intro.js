@@ -250,7 +250,7 @@ function buildTextReveal(tl, t0) {
 
   rise('.hero-side', t0 + 1.08, { y: 18 });
 
-  tl.fromTo('.hero-script',
+  tl.fromTo('.hero-feature',
     { autoAlpha: 0, rotation: -2, y: 12 },
     { autoAlpha: 1, rotation: 0, y: 0, duration: 1.0, ease: 'power2.out' }, t0 + 1.15);
 
