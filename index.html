@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mahendra Dresses | Nandyal</title>
   <meta name="description" content="Explore clothing for the whole family at Mahendra Dresses, Nandyal, Andhra Pradesh.">
+  <link rel="preload" as="image" href="assets/hero/heritage-mobile.jpg" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="assets/hero/heritage.jpg" media="(min-width: 761px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Jost:wght@300;400;500&family=Noto+Serif+Telugu:wght@400;500;600&display=swap">
@@ -19,7 +21,7 @@
   <link rel="stylesheet" href="css/commerce.css">
   <link rel="stylesheet" href="css/editorial-store.css">
 </head>
-<body class="is-locked">
+<body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 26 12"><path d="M1 6h23m0 0-4.6-4.6M24 6l-4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="ornament" viewBox="0 0 32 24"><path d="M16 2 21 12 16 22 11 12Z M3 12l9-4 4 4-4 4Z M29 12l-9-4-4 4 4 4Z" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
@@ -78,8 +80,8 @@
     <section id="hero" aria-label="Mahendra Dresses clothing store">
       <div id="heroFrame">
         <picture class="hero-slide is-active"><source media="(max-width: 760px)" srcset="assets/hero/heritage-mobile.jpg"><img id="heroImg" src="assets/hero/heritage.jpg" alt="Woman in a blue floral saree beside an arched doorway" fetchpriority="high"></picture>
-        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/ethnic-mobile.jpg"><img src="assets/hero/ethnic.jpg" alt="Woman in a pale green embroidered kurti" loading="lazy"></picture>
-        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/festive-mobile.jpg"><img src="assets/hero/festive.jpg" alt="Woman in a red saree" loading="lazy"></picture>
+        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/ethnic-mobile.jpg"><img src="assets/hero/ethnic.jpg" alt="Woman in a pale green embroidered kurti" decoding="async"></picture>
+        <picture class="hero-slide"><source media="(max-width: 760px)" srcset="assets/hero/festive-mobile.jpg"><img src="assets/hero/festive.jpg" alt="Woman in a red saree" decoding="async"></picture>
         <div class="hero-grade"></div>
       </div>
       <div class="hero-copy">

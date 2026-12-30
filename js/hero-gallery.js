@@ -15,6 +15,19 @@ let index = 0;
 let paused = reduced.matches;
 let timer;
 
+// If a mobile crop fails to load, retry the original photograph.
+slides.forEach((slide) => {
+  const img = slide.querySelector('img');
+  const useOriginal = () => {
+    const source = slide.querySelector('source');
+    if (!source) return;
+    source.remove();
+    img.src = img.getAttribute('src');
+  };
+  img.addEventListener('error', useOriginal);
+  if (img.complete && img.naturalWidth === 0) useOriginal();
+});
+
 function updateLabel() {
   label.textContent = labels[index][getLang()];
   label.href = `collections.html?type=${labels[index].type}`;

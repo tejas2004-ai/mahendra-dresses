@@ -193,6 +193,29 @@ function reveal() {
   buildTextReveal(tl, 2.0);
 }
 
+/* A lightweight silk sweep keeps the opening on phones without a WebGL context. */
+function revealLite() {
+  if (state !== 'arriving') return;
+  state = 'transition';
+  idleTweens.forEach((t) => t.kill());
+  const target = logoTarget();
+  const tl = gsap.timeline();
+  revealTl = tl;
+  tl.fromTo(canvas, { autoAlpha: 1, yPercent: -120, rotation: -3 },
+      { yPercent: 0, rotation: 0, duration: 0.95, ease: 'power2.inOut' }, 0)
+    .to(florals, { autoAlpha: 0, scale: 1.35, duration: 0.8, stagger: 0.025 }, 0)
+    .to('#rings', { autoAlpha: 0, scale: 1.3, duration: 0.8 }, 0)
+    .set(hero, { autoAlpha: 1 }, 0.9)
+    .to(intro, { autoAlpha: 0, duration: 0.2 }, 0.92)
+    .to(logo, { x: target.cx - D / 2, y: target.cy - D / 2,
+      scale: target.d / D, rotation: -360, duration: 1.35, ease: 'power2.inOut' }, 0.35)
+    .add(() => logo.classList.add('is-landed'), 1.7)
+    .to(canvas, { yPercent: 120, rotation: 3, duration: 1.15, ease: 'power3.inOut' }, 1.05)
+    .fromTo(heroImg, { scale: 1.04 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 1.15)
+    .add(finish, 2.3);
+  buildTextReveal(tl, 1.25);
+}
+
 /* live elements surface in the wake of the falling hem: header first,
    copy next, floor elements last */
 function buildTextReveal(tl, t0) {
@@ -276,6 +299,7 @@ function finish() {
   fabricOn = false;
   gsap.set(canvas, { autoAlpha: 0 });
   intro.style.display = 'none';
+  document.body.classList.remove('intro-running');
   dockLogo();
   unlockScroll();
   state = 'done';
@@ -289,6 +313,7 @@ function skipToHero() {
   gsap.set(canvas, { autoAlpha: 0 });
   gsap.set(hero, { autoAlpha: 1 });
   gsap.set(intro, { autoAlpha: 0, display: 'none' });
+  document.body.classList.remove('intro-running');
   gsap.set('#heroImg', { scale: 1 });
   dockLogo();
   gsap.set(revealEls, { autoAlpha: 1, y: 0, clipPath: 'none' });
@@ -316,16 +341,17 @@ export function getFabric() { return fab; }
 export function isIntroDone() { return state === 'done'; }
 
 export function startIntro(skip = false) {
-  fab = createFabric(canvas, 'assets/brand/silk.png');
-  if (!fab) {
-    window.__introState = () => state;
-    skipToHero();
-    return;
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  if (!mobile) {
+    try { fab = createFabric(canvas, 'assets/brand/silk.png'); }
+    catch { fab = null; }
   }
+  const lite = !fab;
+  if (lite) canvas.classList.add('silk-fallback');
 
   /* silk resting state: hanging above the top-right, out of frame,
      right corner dipping lowest so it leads the sweep */
-  Object.assign(fab.state, { tx: 0.9, ty: 4.35, rot: -0.26, amp: 0.05 });
+  if (fab) Object.assign(fab.state, { tx: 0.9, ty: 4.35, rot: -0.26, amp: 0.05 });
 
   /* dev handle (harmless in production) */
   window.__fab = fab;
@@ -339,6 +365,7 @@ export function startIntro(skip = false) {
   });
 
   /* live elements stay hidden until the silk uncovers them */
+  gsap.set(hero, { autoAlpha: 0 });
   gsap.set(revealEls, { autoAlpha: 0 });
   gsap.set('#siteHeader', { autoAlpha: 0, y: -14 });
   gsap.set(swashLines, { strokeDashoffset: 640, strokeDasharray: 640 });
@@ -354,6 +381,8 @@ export function startIntro(skip = false) {
     return;
   }
 
+  document.body.classList.add('intro-running');
+
   const arrival = arrive();
   arrivalTl = arrival;
   armIntroWatchdog();
@@ -367,7 +396,7 @@ export function startIntro(skip = false) {
 
   Promise.race([Promise.all([heroReady, fontsReady, fabricReady]), timeout]).then(() => {
     const wait = Math.max(0, arrival.duration() - arrival.time()) + HOLD;
-    gsap.delayedCall(wait, reveal);
+    gsap.delayedCall(wait, lite ? revealLite : reveal);
   });
 
   window.addEventListener('resize', onResize);
