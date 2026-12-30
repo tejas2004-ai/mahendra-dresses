@@ -1,0 +1,39 @@
+.svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.na-shadow, .sc-shadow, .bs-shadow, .ch-shadow {
+  background-image: url('../assets/brand/leaf-shadow.svg');
+  background-position: left top; background-size: contain; background-repeat: no-repeat;
+}
+#hero { background: radial-gradient(ellipse at 70% 35%, #4b231c, #201411 75%); }
+#heroFrame #heroImg { left: auto; right: 0; width: 74%; object-position: 53% center; }
+#heroFrame .hero-grade {
+  background: linear-gradient(90deg, #241511 0%, #281713 24%, rgba(38, 20, 16, .92) 34%, rgba(38, 20, 16, .38) 49%, transparent 65%),
+    linear-gradient(180deg, rgba(24, 10, 7, .52), transparent 23%, transparent 73%, rgba(24, 10, 7, .35));
+}
+.hdr-logo-link #logo { pointer-events: auto; }
+.na-nav button, .sc-nav button, .bs-nav button {
+  width: clamp(34px, 4.7vh, 44px); height: clamp(34px, 4.7vh, 44px); border-radius: 50%;
+  border: 1px solid rgba(90, 23, 18, .45); background: transparent; color: var(--s2-maroon);
+  cursor: pointer; font-size: 18px; transition: background .4s, transform .4s;
+}
+.na-nav button:hover, .sc-nav button:hover, .bs-nav button:hover { background: rgba(90, 23, 18, .08); transform: translateY(-2px); }
+.category-more, .cl-map-link { color: #681c14; font: 500 13px 'Jost', sans-serif; letter-spacing: .13em; text-transform: uppercase; text-decoration: none; }
+.category-more:hover, .cl-map-link:hover { text-decoration: underline; }
+.category-more { display: inline-block; margin-top: 12px; }
+.cl-map { display: grid; place-items: center; background: repeating-linear-gradient(32deg, transparent 0 34px, #dbceba 35px 37px, transparent 38px 64px), #e8decd; }
+.cl-map-link { padding: 16px; background: #f2e8d7; border: 1px solid #b89878; text-align: center; }
+.ci-form h3 { margin: 0 0 8px; font: 600 25px 'Cormorant', Georgia, serif; color: #5a1512; }
+.ci-form > p { font: 14px 'Cormorant Garamond', Georgia, serif; color: #6d5142; }
+.ci-form .cf-row { display: block; margin: 12px 0; }
+.ci-form .cf-row input, .ci-form .cf-row textarea { display: block; width: 100%; margin-top: 5px; }
+.ci-block h3 { margin: 0; font: 600 22px 'Cormorant', Georgia, serif; color: #5a1512; }
+.ci-block p { color: #694d40; }
+.commerce #siteHeader { pointer-events: auto; }
+.commerce .hdr-logo-link { position: static; }
+.commerce .hdr-logo-link #logo { visibility: visible; }
+@media (max-width: 1024px) {
+  #heroFrame #heroImg { width: 100%; object-position: 64% center; }
+  #heroFrame .hero-grade {
+    background: linear-gradient(90deg, rgba(31, 15, 11, .82), rgba(31, 15, 11, .5) 48%, rgba(31, 15, 11, .12)),
+      linear-gradient(180deg, rgba(24, 10, 7, .45), transparent 30%, rgba(24, 10, 7, .35));
+  }
+}

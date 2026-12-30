@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs><radialGradient id="paper"><stop stop-color="#fff0d2"/><stop offset="1" stop-color="#d6b589"/></radialGradient></defs>
+  <circle cx="150" cy="150" r="144" fill="url(#paper)" stroke="#9d6345" stroke-width="3"/>
+  <circle cx="150" cy="150" r="133" fill="none" stroke="#9d6345" stroke-width="1.5"/>
+  <circle cx="150" cy="150" r="123" fill="none" stroke="#9d6345" stroke-width="2" stroke-dasharray="1 5"/>
+  <path d="M95 84q55-31 110 0M95 216q55 31 110 0" fill="none" stroke="#9d6345" stroke-width="2"/>
+  <text x="150" y="175" text-anchor="middle" fill="#631c15" font-family="Georgia,serif" font-size="96" font-style="italic">M</text>
+  <text x="150" y="199" text-anchor="middle" fill="#631c15" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">DRESSES</text>
+</svg>

@@ -1,0 +1,17 @@
+/* ═══════════════════════════════════════════════
+   LAYOUT-ONLY BUILD
+   This copy of SIAARA ships with no photos, videos
+   or textures. Every <img> and <video> keeps its
+   original size and position and is drawn as an
+   empty box, so the page shows layout only.
+   To bring the real media back, use the full site.
+   ═══════════════════════════════════════════════ */
+img,
+video {
+  background-color: #e9e3d8 !important;
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - .5px), rgba(120, 100, 75, .28) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left,  transparent calc(50% - .5px), rgba(120, 100, 75, .28) 50%, transparent calc(50% + .5px)) !important;
+  outline: 1px dashed rgba(120, 100, 75, .55);
+  outline-offset: -1px;
+}
